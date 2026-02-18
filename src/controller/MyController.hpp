@@ -1,7 +1,7 @@
 #ifndef MyController_hpp
 #define MyController_hpp
 
-#include "dto/DTOs.hpp"
+#include "dto/MatchupDTO.hpp"
 
 #include "oatpp/web/server/api/ApiController.hpp"
 #include "oatpp/macro/codegen.hpp"
@@ -24,9 +24,8 @@ public:
 public:
   
   ENDPOINT("GET", "/", root) {
-    auto dto = MyDto::createShared();
-    dto->statusCode = 200;
-    dto->message = "Hello World!";
+    auto dto = MatchupDTO::createShared();
+    dto->homeTeamNameAbbr = "GSW";
     return createDtoResponse(Status::CODE_200, dto);
   }
   

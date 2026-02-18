@@ -43,16 +43,6 @@ void MyControllerTest::onRun() {
     OATPP_ASSERT(response)
     OATPP_ASSERT(response->getStatusCode() == 200)
 
-    /* Read response body as MessageDto */
-    auto message = response->readBodyToDto<oatpp::Object<MyDto>>(
-      contentMappers->selectMapperForContent(response->getHeader("Content-Type"))
-    );
-
-    /* Assert that received message is as expected */
-    OATPP_ASSERT(message);
-    OATPP_ASSERT(message->statusCode == 200);
-    OATPP_ASSERT(message->message == "Hello World!");
-
   }, std::chrono::minutes(10) /* test timeout */);
 
   /* wait all server threads finished */
